@@ -1,9 +1,9 @@
 {
   "meta": {
     "city": "boston",
-    "version": 15,
-    "updatedAt": "2026-10-13",
-    "updatedBy": "Added Celine, Fort Point",
+    "version": 16,
+    "updatedAt": "2026-12-07",
+    "updatedBy": "Added Ci Siamo, Daily Provisions and Salt & Straw at Commonwealth Pier",
     "michelinEdition": "2025"
   },
   "center": {
@@ -1303,6 +1303,67 @@
           ],
           "blurb": "French-Canadian cooking in an American tavern setting from the Coda group (SRV, The Salty Pig) — poutine, steak frites, rotisserie duck and Montréal-inspired cocktails.",
           "addedOn": "2026-10-13"
+        },
+        {
+          "id": "ci-siamo",
+          "name": "Ci Siamo",
+          "cat": "italian",
+          "kind": "Live-fire Italian",
+          "price": "$$$",
+          "phone": "(617) 618-3390",
+          "website": "https://www.cisiamo.com/boston",
+          "hours": "Dinner daily 5–9:45pm; lunch and aperitivo daily from 9 Dec",
+          "address": "200 Seaport Blvd, Boston, MA 02210",
+          "lat": 42.35004,
+          "lng": -71.04106,
+          "tags": [
+            "Impress",
+            "Date",
+            "Group",
+            "Waterfront"
+          ],
+          "blurb": "Union Square Hospitality Group's first Boston restaurant, on Commonwealth Pier — live-fire cooking and housemade pasta from the New York Ci Siamo team.",
+          "addedOn": "2026-12-07"
+        },
+        {
+          "id": "daily-provisions",
+          "name": "Daily Provisions",
+          "cat": "bakery",
+          "kind": "All-day café & bakery",
+          "price": "$$",
+          "website": "https://www.dailyprovisions.co/",
+          "hours": "Daily 7am–9pm",
+          "address": "200 Seaport Blvd, Suite 0101, Boston, MA 02210",
+          "lat": 42.35016,
+          "lng": -71.04158,
+          "tags": [
+            "Breakfast",
+            "Quick",
+            "Lunch",
+            "Casual"
+          ],
+          "blurb": "Danny Meyer's all-day café on Commonwealth Pier — crullers, breakfast and lunch sandwiches, rotisserie chicken and coffee.",
+          "addedOn": "2026-12-07"
+        },
+        {
+          "id": "salt-straw",
+          "name": "Salt & Straw",
+          "cat": "bakery",
+          "kind": "Ice cream scoop shop",
+          "price": "$$",
+          "phone": "(617) 830-8180",
+          "website": "https://www.saltandstraw.com/",
+          "hours": "Daily 11am–11pm",
+          "address": "200 Seaport Blvd, Suite 102, Boston, MA 02210",
+          "lat": 42.34993,
+          "lng": -71.04166,
+          "tags": [
+            "Quick",
+            "Casual",
+            "Family"
+          ],
+          "blurb": "Portland's small-batch ice cream, scooped on Commonwealth Pier — rotating seasonal flavors alongside the year-round list.",
+          "addedOn": "2026-12-07"
         }
       ]
     },
