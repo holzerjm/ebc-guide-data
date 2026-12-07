@@ -1,9 +1,9 @@
 {
   "meta": {
     "city": "boston",
-    "version": 16,
+    "version": 17,
     "updatedAt": "2026-12-07",
-    "updatedBy": "Added Ci Siamo, Daily Provisions and Salt & Straw at Commonwealth Pier",
+    "updatedBy": "Neutral anchor wording in seven blurbs",
     "michelinEdition": "2025"
   },
   "center": {
@@ -287,7 +287,7 @@
             "Private",
             "Lunch"
           ],
-          "blurb": "Classic New England raw bar and a funky craft-beer program — the closest serious sit-down to the EBC."
+          "blurb": "Classic New England raw bar and a funky craft-beer program — the closest serious sit-down to 300 Necco St."
         },
         {
           "id": "mooo",
@@ -306,7 +306,7 @@
             "Private",
             "Date"
           ],
-          "blurb": "Modern steakhouse a one-minute walk from the EBC — prime cuts and an award-winning wine list."
+          "blurb": "Modern steakhouse a one-minute walk away — prime cuts and an award-winning wine list."
         },
         {
           "id": "boqueria",
@@ -1174,7 +1174,7 @@
             "Date",
             "Lunch"
           ],
-          "blurb": "London's celebrated charcoal-grill steakhouse, newly opened (September 2026) on the Fort Point Channel — literally steps from the EBC — with sub-zero martinis, a waterfront terrace, British Sunday roasts and two private dining rooms.",
+          "blurb": "London's celebrated charcoal-grill steakhouse, newly opened (September 2026) on the Fort Point Channel — literally steps away — with sub-zero martinis, a waterfront terrace, British Sunday roasts and two private dining rooms.",
           "addedOn": "2026-09-07"
         },
         {
@@ -1555,7 +1555,7 @@
             "Indoor",
             "Evening"
           ],
-          "blurb": "20 ping-pong tables, a full bar and 15,000 sq ft of social energy — steps from the EBC."
+          "blurb": "20 ping-pong tables, a full bar and 15,000 sq ft of social energy — steps away."
         },
         {
           "id": "act-aquarium",
@@ -1870,7 +1870,7 @@
             "Gym",
             "Kitchen"
           ],
-          "blurb": "Suites with in-room kitchens and free hot breakfast — the closest hotel to the EBC, about a 5-minute walk."
+          "blurb": "Suites with in-room kitchens and free hot breakfast — the closest hotel, about a 5-minute walk."
         },
         {
           "id": "h-westin",
@@ -2139,7 +2139,7 @@
             "Commuter",
             "Subway"
           ],
-          "blurb": "Boston's largest transit hub and the closest station to the EBC — about a 10-minute walk. Amtrak (including Acela), MBTA commuter rail, the Red Line, and the Silver Line straight to Logan.",
+          "blurb": "Boston's largest transit hub and the closest station — about a 10-minute walk. Amtrak (including Acela), MBTA commuter rail, the Red Line, and the Silver Line straight to Logan.",
           "linksLabel": "Schedules",
           "links": [
             {
@@ -2197,7 +2197,7 @@
             "Ferry",
             "Airport"
           ],
-          "blurb": "The Seaport stop on the MBTA's year-round Harbor Loop ferry (route F10) — a short walk from the EBC, with water service to Logan Airport, Central Wharf (New England Aquarium) and Lovejoy Wharf at North Station.",
+          "blurb": "The Seaport stop on the MBTA's year-round Harbor Loop ferry (route F10) — a short walk away, with water service to Logan Airport, Central Wharf (New England Aquarium) and Lovejoy Wharf at North Station.",
           "linksLabel": "Schedule",
           "links": [
             {
