@@ -1,10 +1,10 @@
 {
   "meta": {
     "city": "boston",
-    "version": 17,
-    "updatedAt": "2026-12-07",
-    "updatedBy": "Neutral anchor wording in seven blurbs",
-    "michelinEdition": "2025"
+    "version": 18,
+    "updatedAt": "2026-12-31",
+    "updatedBy": "MICHELIN 2026 edition; Bar Volpe marked temporarily closed after the fire",
+    "michelinEdition": "2026"
   },
   "center": {
     "name": "Red Hat Executive Briefing Center",
@@ -1208,7 +1208,7 @@
           "michelin": "bib",
           "phone": "(617) 865-7100",
           "website": "https://www.barvolpe.com/",
-          "hours": "Dinner nightly 5–10pm; aperitivo hour 4–5pm",
+          "hours": "Temporarily closed after a November 2026 fire; no reopening date announced",
           "address": "170 W Broadway, Boston, MA 02127",
           "lat": 42.34041,
           "lng": -71.05304,
