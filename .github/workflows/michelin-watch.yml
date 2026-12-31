@@ -1,0 +1,65 @@
+# Has a MICHELIN ceremony come and gone without the guide noticing?
+#
+# A reminder, not a gate: it never fails a build, never edits data and never touches main. All it does is
+# open one issue when a guide's meta.michelinEdition still names last year's selection after this year's
+# has been published. What a venue's marker should be needs a person reading the selection.
+#
+# WHY IT RUNS ALL YEAR rather than only around the ceremonies: GitHub disables a scheduled workflow after
+# about 60 days without repository activity, so a job dormant for nine months is a job that is switched off
+# by the time its month arrives. It is cheap, and scripts/michelin-watch.mjs keeps it quiet out of season.
+#
+# The two guides sit in DIFFERENT selections with ceremonies months apart — Boston in Northeast Cities
+# (December), Raleigh in American South (October/November). Both ceremonies, and the issue text, are in
+# scripts/michelin-watch.mjs, because YAML block scalars and shell heredocs do not mix.
+name: MICHELIN edition watch
+
+on:
+  schedule:
+    - cron: "11 13 6 * *"   # the 6th of each month, about 8am in Boston
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 20 }
+
+      - name: Compare each guide's edition stamp against its ceremony
+        run: |
+          set -euo pipefail
+          node scripts/michelin-watch.mjs | tee report.txt
+          node scripts/michelin-watch.mjs --json > watch.json
+          { echo '## MICHELIN edition watch'; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue for any guide that is behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Issues and pull requests share this collection. The marker is not in any of them unless this
+          # job put it there, so a grep over open bodies is enough to avoid filing the same reminder twice.
+          gh api "repos/$REPO/issues?state=open&per_page=100" --jq '.[].body // ""' > open-bodies.txt
+
+          # One compact JSON object per guide needing attention, so the shell never has to quote prose.
+          jq -c '.results[] | select(.issue) | .issue' watch.json | while read -r issue; do
+            marker=$(printf '%s' "$issue" | jq -r '.marker')
+            if grep -qF "$marker" open-bodies.txt; then
+              echo "already open: $marker"
+              continue
+            fi
+            printf '%s' "$issue" \
+              | jq '{title, body}' \
+              | gh api "repos/$REPO/issues" --input - --jq '"opened #\(.number) — \(.title)"'
+          done
+
+      - name: A broken reminder must not look like a broken repository
+        if: failure()
+        run: echo "The watch could not complete. It is a reminder, not a gate — nothing is blocked."

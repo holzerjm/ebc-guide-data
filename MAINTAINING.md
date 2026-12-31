@@ -84,6 +84,47 @@ The **Monthly health check** action lists broken and redirected links and writes
 branch. Run it any time from the Actions tab. Fixing a dead link is the highest-value ten minutes available:
 a wrong link on a Red Hat-branded guide is worse than a missing entry.
 
+## The MICHELIN edition stamp
+
+Each guide carries `meta.michelinEdition`, and the `michelin` markers on its venues belong to that edition.
+**The two guides are in different MICHELIN selections, revealed at different ceremonies months apart:**
+
+| Guide | Selection | Ceremony | Seen so far |
+|---|---|---|---|
+| Boston | MICHELIN Guide Northeast Cities | December | 14 Dec 2026 |
+| Raleigh | MICHELIN Guide American South | October / November | 3 Nov 2025, 21 Oct 2026 |
+
+The dates move, so neither is a calendar entry you can set once. Re-checking one guide tells you nothing
+about the other: Raleigh published the 2025 stamp for ten weeks after the American South 2026 selection was
+out, because the re-check that caught Boston was scoped to Boston.
+
+The **MICHELIN edition watch** action is the backstop. It runs monthly and opens one issue when a guide's
+stamp still names last year's selection after this year's should have been published — then stays quiet
+until the stamp is updated. It never edits data and never fails a build; what a marker should be needs a
+person reading the selection. Check it by hand any time:
+
+```bash
+node scripts/michelin-watch.mjs          # which guides are behind
+node scripts/michelin-watch.mjs --json   # the same, with the issue text the action would file
+```
+
+It runs all year on purpose. GitHub switches off a scheduled workflow after about 60 days without
+repository activity, so a job that woke only in October would be disabled by October.
+
+When a ceremony has happened:
+
+1. **Check every venue in that city's file**, not only the ones already carrying a `michelin` field — a
+   venue can be added, promoted, demoted or dropped. Clearing the field is a field change, not a removal,
+   so the `allow-removal` gate will not catch it for you.
+2. **Cite a MICHELIN source or named reporting** for each marker. Never infer a distinction from fame, a
+   James Beard award or a best-of list. `guide.michelin.com` sits behind bot protection and often
+   returns 403, so the press release and local reporting are usually the way in.
+3. The field is exactly `star`, `bib` or `selected`. There is **no field for a Green Star**, which MICHELIN
+   is phasing out, nor for its replacement **Mindful Voices** — recording either means changing
+   `lib/validate-core.js` and the guide's own code, not just the data.
+4. Update `meta.michelinEdition`, bump `meta.version` by one, set `updatedAt` and `updatedBy`, and open a
+   pull request. Merging publishes.
+
 ## First-time setup
 
 Two things need doing once. Until the first is done the bot drafts entries but cannot open pull requests —

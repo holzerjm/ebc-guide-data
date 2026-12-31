@@ -30,6 +30,7 @@ The guide's own code is not here. It lives in a separate, private repository.
 | `lib/validate-core.js` | The validator, and the **city registry** — each city's bounding box, sections and URLs. This repository is its home; each guide's own repository takes its copy from here |
 | `scripts/guard.mjs` | The check that runs on every change (see below) |
 | `scripts/cities.mjs` | The registry on the command line. `--check` asserts that every city has a data file that names itself, a suggestion form and a report form labelled for it, and a form that only offers sections, categories and tags its data actually has |
+| `scripts/michelin-watch.mjs` | Whether a guide's `meta.michelinEdition` is behind the selection that is already out. The **MICHELIN edition watch** action runs it monthly and opens an issue when it is; it never edits data |
 | `.github/workflows/` | Continuous integration |
 
 ## Proposing a change
@@ -66,6 +67,7 @@ node scripts/guard.mjs boston/data.json                      # schema only
 node scripts/guard.mjs raleigh/data.json                    # the other city
 node scripts/guard.mjs boston/data.json /path/to/previous.json   # and the comparison gates
 node scripts/cities.mjs --check                             # every city has a data file, forms and a label
+node scripts/michelin-watch.mjs                             # whether a MICHELIN ceremony has outrun a guide
 ```
 
 Nothing published here reaches the live site on its own. A maintainer merges, and the guide picks the data up from
