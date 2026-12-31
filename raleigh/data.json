@@ -1,10 +1,10 @@
 {
   "meta": {
     "city": "raleigh",
-    "version": 5,
-    "updatedAt": "2026-09-11",
-    "updatedBy": "Stanbury carries the MICHELIN badge now, so the blurb need not say it",
-    "michelinEdition": "American South 2025"
+    "version": 6,
+    "updatedAt": "2026-12-31",
+    "updatedBy": "MICHELIN American South 2026 — edition bumped, all ten markers re-checked",
+    "michelinEdition": "American South 2026"
   },
   "center": {
     "name": "Red Hat (Raleigh)",
